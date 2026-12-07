@@ -1,7 +1,7 @@
 {
-  "name": "tokoku-admin-whatsapp-store",
-  "version": "1.0.0",
-  "description": "Web E-Commerce dengan Admin Panel (Kelola Produk, Stok, Nomor WA) & Checkout WhatsApp",
+  "name": "estehh-store-ios-liquid",
+  "version": "3.0.0",
+  "description": "Estehh Store - iOS Liquid Glass Dock, Multi-Tab Views, GSAP, Motion, Lenis Smooth Scroll, Dark Monochrome Glassmorphism",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
