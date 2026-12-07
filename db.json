@@ -1,0 +1,42 @@
+{
+  "settings": {
+    "storeName": "TokoKu",
+    "whatsappNumber": "6281234567890",
+    "bankInfo": "BCA 1234567890 a.n. TokoKu / QRIS tersedia saat konfirmasi WA"
+  },
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "Kopi Susu Gula Aren 1L",
+      "category": "Minuman",
+      "price": 65000,
+      "stock": 25,
+      "image": "https://placehold.co/400x300/1e293b/ffffff?text=Kopi+Susu+1L"
+    },
+    {
+      "id": "prod-2",
+      "name": "Matcha Latte Botol 500ml",
+      "category": "Minuman",
+      "price": 42000,
+      "stock": 18,
+      "image": "https://placehold.co/400x300/16a34a/ffffff?text=Matcha+500ml"
+    },
+    {
+      "id": "prod-3",
+      "name": "Croissant Butter Box (Isi 4)",
+      "category": "Makanan",
+      "price": 58000,
+      "stock": 12,
+      "image": "https://placehold.co/400x300/d97706/ffffff?text=Croissant+Box"
+    },
+    {
+      "id": "prod-4",
+      "name": "Tumbler Stainless 500ml",
+      "category": "Merchandise",
+      "price": 89000,
+      "stock": 30,
+      "image": "https://placehold.co/400x300/334155/ffffff?text=Tumbler+500ml"
+    }
+  ],
+  "orders": []
+}
