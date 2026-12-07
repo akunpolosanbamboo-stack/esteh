@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Kelola Toko & Order WA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/admin.html" class="logo">Admin<span>Panel</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-outline">Lihat Toko</a>
+        <button id="btn-logout" class="btn btn-danger hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Box -->
+  <div id="login-view" class="container section" style="max-width:400px;">
+    <div class="panel">
+      <h2 style="margin-bottom:8px;">Login Admin</h2>
+      <p style="font-size:0.85rem; color:#64748b; margin-bottom:16px;">Default password: <code>admin123</code></p>
+      <div class="form-group">
+        <label>Password Admin</label>
+        <input type="password" id="admin-pass" placeholder="Masukkan password..." />
+      </div>
+      <button id="btn-login" class="btn btn-primary" style="width:100%; justify-content:center;">Masuk Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <main id="dashboard-view" class="container section hidden">
+    <div class="tabs">
+      <button class="btn btn-primary" id="tab-orders-btn">Pesanan Masuk</button>
+      <button class="btn btn-outline" id="tab-products-btn">Kelola Produk & Stok</button>
+      <button class="btn btn-outline" id="tab-settings-btn">Pengaturan WA & Rekening</button>
+    </div>
+
+    <!-- Tab Orders -->
+    <div id="tab-orders" class="panel">
+      <div class="section-header">
+        <div>
+          <h3>Daftar Pesanan Masuk</h3>
+          <p style="font-size:0.85rem; color:#64748b;">Ubah status menjadi <strong>LUNAS</strong> setelah pembeli kirim bukti transfer di WA (stok otomatis terpotong).</p>
+        </div>
+        <button onclick="loadOrders()" class="btn btn-outline">Refresh Data</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No. Order</th>
+              <th>Pembeli</th>
+              <th>Pesanan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab Products -->
+    <div id="tab-products" class="hidden">
+      <div class="panel">
+        <h3 style="margin-bottom:14px;">Tambah Produk Baru</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+          <div class="form-group">
+            <label>Nama Produk *</label>
+            <input type="text" id="p-name" placeholder="Nama produk" />
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <input type="text" id="p-cat" placeholder="Minuman / Makanan" />
+          </div>
+          <div class="form-group">
+            <label>Harga (Rp) *</label>
+            <input type="number" id="p-price" placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Stok Awal *</label>
+            <input type="number" id="p-stock" placeholder="20" />
+          </div>
+          <div class="form-group">
+            <label>URL Gambar (Opsional)</label>
+            <input type="text" id="p-img" placeholder="https://..." />
+          </div>
+        </div>
+        <button id="btn-add-product" class="btn btn-primary">+ Simpan Produk</button>
+      </div>
+
+      <div class="panel">
+        <h3 style="margin-bottom:14px;">Daftar Produk & Stok</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Settings -->
+    <div id="tab-settings" class="panel hidden" style="max-width:560px;">
+      <h3 style="margin-bottom:14px;">Pengaturan Toko & WhatsApp</h3>
+      <div class="form-group">
+        <label>Nama Toko</label>
+        <input type="text" id="s-name" />
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp Admin (Format 628xxx tanpa + atau spasi)</label>
+        <input type="text" id="s-wa" placeholder="6281234567890" />
+      </div>
+      <div class="form-group">
+        <label>Info Rekening / Pembayaran Manual (Ditampilkan saat checkout & pesan WA)</label>
+        <textarea id="s-bank" rows="3" placeholder="BCA 1234567890 a.n. Nama Kamu / Mandiri 0987654321"></textarea>
+      </div>
+      <button id="btn-save-settings" class="btn btn-primary">Simpan Pengaturan</button>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
