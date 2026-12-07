@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokoKu - Katalog & Order WhatsApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="logo" id="brand-name">Toko<span>Ku</span></a>
+      <div class="nav-actions">
+        <a href="/admin.html" class="btn btn-outline">Admin Panel</a>
+        <button id="open-cart" class="btn btn-dark">Keranjang (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container section">
+    <div class="section-header">
+      <div>
+        <h2>Katalog Produk</h2>
+        <p style="color:#64748b; font-size:0.9rem;">Pilih produk, isi data pengiriman, lalu konfirmasi pembayaran langsung via WhatsApp.</p>
+      </div>
+      <input type="text" id="search" placeholder="Cari produk..." style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; min-width:240px;" />
+    </div>
+
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="drawer">
+      <div class="modal-head">
+        <h3>Detail Pesanan</h3>
+        <button id="close-cart" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="cart-items"></div>
+        <hr style="margin: 16px 0; border:none; border-top:1px solid #e2e8f0;" />
+        <div class="form-group">
+          <label>Nama Penerima *</label>
+          <input type="text" id="cust-name" placeholder="Budi Santoso" />
+        </div>
+        <div class="form-group">
+          <label>No. WhatsApp Pembeli</label>
+          <input type="text" id="cust-phone" placeholder="08123456789" />
+        </div>
+        <div class="form-group">
+          <label>Alamat Lengkap & Catatan</label>
+          <textarea id="cust-address" rows="2" placeholder="Jl. Merdeka No. 10, Semarang"></textarea>
+        </div>
+        <div id="bank-info-box" style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:8px; font-size:0.82rem; color:#475569;"></div>
+      </div>
+      <div class="modal-foot">
+        <div style="display:flex; justify-content:space-between; font-size:1.1rem; margin-bottom:12px;">
+          <span>Total Belanja:</span>
+          <strong id="cart-total">Rp 0</strong>
+        </div>
+        <button id="btn-order-wa" class="btn btn-wa" style="width:100%; justify-content:center; padding:12px; font-size:1rem;">
+          Pesan & Konfirmasi via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
