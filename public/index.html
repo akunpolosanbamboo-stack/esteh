@@ -2,69 +2,203 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TokoKu - Katalog & Order WhatsApp</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Estehh Store • Liquid Glass Experience</title>
+  <link rel="stylesheet" href="/style.css" />
+  <!-- GSAP, Motion One & Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="/" class="logo" id="brand-name">Toko<span>Ku</span></a>
-      <div class="nav-actions">
-        <a href="/admin.html" class="btn btn-outline">Admin Panel</a>
-        <button id="open-cart" class="btn btn-dark">Keranjang (<span id="cart-count">0</span>)</button>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Top Minimal iOS Pill Header -->
+  <header class="top-header">
+    <div class="container">
+      <div class="top-pill-bar">
+        <a href="#" onclick="switchView('beranda'); return false;" class="brand-group">
+          <span class="brand-dot">ES</span>
+          <span id="brand-name">Estehh Store</span>
+        </a>
+        <button id="open-cart" class="header-cart-pill">
+          <span>Keranjang</span>
+          <span class="cart-badge-num" id="cart-count">0</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container section">
-    <div class="section-header">
-      <div>
-        <h2>Katalog Produk</h2>
-        <p style="color:#64748b; font-size:0.9rem;">Pilih produk, isi data pengiriman, lalu konfirmasi pembayaran langsung via WhatsApp.</p>
+  <main class="container">
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="view-beranda" class="tab-view active">
+      <div class="ios-hero floating-hero">
+        <span class="ios-chip">✦ Crafted Daily • Monochrome Edition</span>
+        <h1>Segarnya Estehh Store, Minimalis & Instan.</h1>
+        <p id="hero-tagline">Racikan teh melati pilihan dengan gula murni. Pilih varian favoritmu di tab Menu dan pesan langsung lewat WhatsApp.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button onclick="switchView('menu')" class="ios-btn ios-btn-primary">Jelajahi Menu</button>
+          <button onclick="switchView('cara-pesan')" class="ios-btn ios-btn-glass">Cara Pemesanan</button>
+        </div>
       </div>
-      <input type="text" id="search" placeholder="Cari produk..." style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; min-width:240px;" />
-    </div>
 
-    <div id="product-grid" class="product-grid"></div>
+      <div class="bento-grid">
+        <div class="bento-card stagger-item">
+          <div class="bento-icon">🍃</div>
+          <h3 style="font-size:1.05rem; margin-bottom:6px;">Daun Teh Pilihan</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">Diseduh segar setiap hari dengan aroma melati khas yang menenangkan.</p>
+        </div>
+        <div class="bento-card stagger-item">
+          <div class="bento-icon">🧊</div>
+          <h3 style="font-size:1.05rem; margin-bottom:6px;">100% Gula Asli</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">Tanpa pemanis buatan, manisnya pas dan tidak bikin serik di tenggorokan.</p>
+        </div>
+        <div class="bento-card stagger-item">
+          <div class="bento-icon">⚡</div>
+          <h3 style="font-size:1.05rem; margin-bottom:6px;">Order Cepat via WA</h3>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">Pilih menu, isi alamat, dan rincian otomatis terkirim ke WhatsApp kami.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MENU MINUMAN ==================== -->
+    <section id="view-menu" class="tab-view">
+      <div class="glass-panel" style="padding: 22px 24px;">
+        <h2 style="font-size:1.45rem; margin-bottom:4px;">Menu Minuman</h2>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:18px;">Pilih varian favoritmu dan tambahkan ke keranjang.</p>
+
+        <div class="filter-bar" style="margin-bottom:0;">
+          <div id="category-pills" class="cat-pills"></div>
+          <input type="text" id="search" class="ios-input" placeholder="Cari varian es teh..." style="min-width:230px;" />
+        </div>
+      </div>
+
+      <!-- Skeleton Shimmer Loading -->
+      <div id="skeleton-grid" class="product-grid" style="display:none;">
+        <div class="skeleton-card"><div class="shimmer" style="height:175px; margin-bottom:14px;"></div><div class="shimmer" style="height:20px; width:65%; margin-bottom:10px;"></div><div class="shimmer" style="height:14px; width:90%;"></div></div>
+        <div class="skeleton-card"><div class="shimmer" style="height:175px; margin-bottom:14px;"></div><div class="shimmer" style="height:20px; width:65%; margin-bottom:10px;"></div><div class="shimmer" style="height:14px; width:90%;"></div></div>
+        <div class="skeleton-card"><div class="shimmer" style="height:175px; margin-bottom:14px;"></div><div class="shimmer" style="height:20px; width:65%; margin-bottom:10px;"></div><div class="shimmer" style="height:14px; width:90%;"></div></div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: CARA PESAN ==================== -->
+    <section id="view-cara-pesan" class="tab-view">
+      <div class="glass-panel">
+        <span class="ios-chip">Panduan Singkat</span>
+        <h2 style="font-size:1.55rem; margin-bottom:8px;">3 Langkah Mudah Order</h2>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:22px;">Proses pemesanan cepat tanpa perlu bikin akun terlebih dahulu.</p>
+
+        <div class="bento-grid">
+          <div class="bento-card stagger-item">
+            <div class="bento-icon">01</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Pilih Varian di Tab Menu</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Tap tombol <strong>+ Tambah</strong> pada minuman yang kamu inginkan.</p>
+          </div>
+          <div class="bento-card stagger-item">
+            <div class="bento-icon">02</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Lengkapi Data Pengiriman</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Buka tombol <strong>Keranjang</strong> di pojok kanan atas, lalu isi nama & alamat.</p>
+          </div>
+          <div class="bento-card stagger-item">
+            <div class="bento-icon">03</div>
+            <h3 style="font-size:1.02rem; margin-bottom:6px;">Konfirmasi & Transfer via WA</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Kirim format order otomatis ke WhatsApp kami beserta bukti transfer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: INFO PEMBAYARAN ==================== -->
+    <section id="view-pembayaran" class="tab-view">
+      <div class="glass-panel">
+        <span class="ios-chip">Pembayaran Resmi</span>
+        <h2 style="font-size:1.55rem; margin-bottom:8px;">Info Rekening & Kontak</h2>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:20px;">Pastikan hanya melakukan transfer ke rekening resmi berikut setelah konfirmasi pesanan:</p>
+
+        <div class="bento-card" style="margin-bottom:18px;">
+          <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">REKENING & E-WALLET</div>
+          <div id="tab-bank-info" style="font-size:1rem; font-weight:600; color:#fff;">Memuat informasi rekening...</div>
+        </div>
+
+        <button onclick="switchView('menu')" class="ios-btn ios-btn-primary">Mulai Pesan Sekarang</button>
+      </div>
+    </section>
   </main>
 
-  <!-- Cart Drawer -->
-  <div id="cart-modal" class="modal hidden">
-    <div class="drawer">
-      <div class="modal-head">
-        <h3>Detail Pesanan</h3>
-        <button id="close-cart" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+  <!-- ==================== iOS LIQUID GLASS FLOATING DOCK NAVBAR ==================== -->
+  <nav class="ios-dock-wrapper" aria-label="Navigasi Utama">
+    <div class="ios-dock" id="ios-dock">
+      <div class="dock-liquid-pill" id="dock-liquid-pill"></div>
+
+      <button class="dock-item active" data-view="beranda" onclick="switchView('beranda')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>
+        <span class="dock-label">Beranda</span>
+      </button>
+
+      <button class="dock-item" data-view="menu" onclick="switchView('menu')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        <span class="dock-label">Menu</span>
+      </button>
+
+      <button class="dock-item" data-view="cara-pesan" onclick="switchView('cara-pesan')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="dock-label">Cara Pesan</span>
+      </button>
+
+      <button class="dock-item" data-view="pembayaran" onclick="switchView('pembayaran')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="4"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="dock-label">Pembayaran</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== iOS BOTTOM SHEET CART MODAL ==================== -->
+  <div id="cart-modal" class="ios-sheet-backdrop hidden">
+    <div class="ios-sheet" id="ios-sheet-panel">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h3 style="font-size:1.1rem;">Keranjang Belanja</h3>
+        <button id="close-cart" class="sheet-close-btn">&times;</button>
       </div>
-      <div class="modal-body">
+      <div class="sheet-body">
         <div id="cart-items"></div>
-        <hr style="margin: 16px 0; border:none; border-top:1px solid #e2e8f0;" />
-        <div class="form-group">
-          <label>Nama Penerima *</label>
-          <input type="text" id="cust-name" placeholder="Budi Santoso" />
+        <div style="margin-top:16px; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px;">Nama Penerima *</label>
+            <input type="text" id="cust-name" class="ios-input" style="width:100%;" placeholder="Contoh: Rina Wijaya" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px;">No. WhatsApp Pembeli</label>
+            <input type="text" id="cust-phone" class="ios-input" style="width:100%;" placeholder="08123456789" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; color:var(--text-secondary); margin-bottom:6px;">Alamat Lengkap / Catatan</label>
+            <textarea id="cust-address" rows="2" class="ios-input" style="width:100%;" placeholder="Jl. Pandanaran No. 12, Semarang"></textarea>
+          </div>
+          <div id="bank-info-box" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:12px 16px; border-radius:20px; font-size:0.82rem; color:var(--text-secondary);"></div>
         </div>
-        <div class="form-group">
-          <label>No. WhatsApp Pembeli</label>
-          <input type="text" id="cust-phone" placeholder="08123456789" />
-        </div>
-        <div class="form-group">
-          <label>Alamat Lengkap & Catatan</label>
-          <textarea id="cust-address" rows="2" placeholder="Jl. Merdeka No. 10, Semarang"></textarea>
-        </div>
-        <div id="bank-info-box" style="background:#f8fafc; border:1px solid #e2e8f0; padding:10px; border-radius:8px; font-size:0.82rem; color:#475569;"></div>
       </div>
-      <div class="modal-foot">
-        <div style="display:flex; justify-content:space-between; font-size:1.1rem; margin-bottom:12px;">
-          <span>Total Belanja:</span>
-          <strong id="cart-total">Rp 0</strong>
+      <div class="sheet-footer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="color:var(--text-secondary); font-size:0.92rem;">Total Pembayaran</span>
+          <strong id="cart-total" style="font-size:1.2rem; color:#fff;">Rp 0</strong>
         </div>
-        <button id="btn-order-wa" class="btn btn-wa" style="width:100%; justify-content:center; padding:12px; font-size:1rem;">
-          Pesan & Konfirmasi via WhatsApp
+        <button id="btn-order-wa" class="ios-btn ios-btn-primary" style="width:100%; padding:14px;">
+          Pesan & Konfirmasi WhatsApp
         </button>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Motion One CDN + App Logic -->
+  <script type="module">
+    import { animate, spring } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+    window.motionAnimate = animate;
+    window.motionSpring = spring;
+  </script>
+  <script src="/app.js"></script>
 </body>
 </html>
